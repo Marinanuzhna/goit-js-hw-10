@@ -1,60 +1,142 @@
-# goit-js-hw-template
+Крок 1. Розмітка
 
-Стартовий шаблон для домашніх робіт №9–12 блоку **JavaScript**. Зібраний на
-[Vite](https://vite.dev/): локальний дев-сервер, збірка в продакшн і
-автоматичний деплой живої сторінки на GitHub Pages.
+Додай у <body> файлу src/index.html форму й порожній список журналу. Стилі й
+main.js шаблон уже підключає, тож <link> і <script> додавати не треба:
 
-## 1. Створи репозиторій зі шаблону
+<form class="form">
+  <label>
+    Напій
+    <select name="drink">
+      <option value="Еспресо">Еспресо · 1000 ms</option>
+      <option value="Капучино" selected>Капучино · 2000 ms</option>
+      <option value="Лате">Лате · 3000 ms</option>
+      <option value="Флет-вайт">Флет-вайт · 4000 ms</option>
+      <option value="Раф">Раф · 5000 ms</option>
+    </select>
+  </label>
 
-Натисни зелену кнопку **Use this template** і обери опцію
-**Create a new repository**.
+  <fieldset>
+    <legend>Рішення бариста</legend>
+    <label>
+      <input type="radio" name="state" value="fulfilled" checked required />
+      Прийняти
+    </label>
+    <label>
+      <input type="radio" name="state" value="rejected" required />
+      Відхилити
+    </label>
+  </fieldset>
 
-![Створення репозиторію за шаблоном, крок 1](./assets/template-step-1.jpg)
+<button type="submit">Оформити замовлення</button>
+</form>
 
-Відкриється сторінка нового репозиторію. Назви його за номером завдання
-(`goit-js-hw-09`, `goit-js-hw-10` і так далі до `goit-js-hw-12`), переконайся, що
-репозиторій **публічний** (Public), і натисни **Create repository from
-template**.
+<ul class="order-log"></ul>
 
-![Створення репозиторію за шаблоном, крок 2](./assets/template-step-2.png)
+Значення з форми ти читатимеш за іменами полів: drink (напій) і state (рішення).
 
-## 2. Увімкни живу сторінку (GitHub Pages)
+Крок 2. Готові файли
 
-Одразу після створення репозиторію:
+src/js/menu.js — створи файл із меню: напій і його час готування в мілісекундах:
 
-1. Відкрий **Settings → Pages**.
-2. У розділі **Source** обери **GitHub Actions**.
+export const PREP_TIME = { "Еспресо": 1000, "Капучино": 2000, "Лате": 3000,
+"Флет-вайт": 4000, "Раф": 5000, };
 
-![Налаштування GitHub Pages: Settings → Pages → Source → GitHub Actions](./assets/pages-github-actions.jpg)
+src/css/styles.css — заміни вміст файлу на цей код (оформлення форми й журналу;
+стан рядка — колір лівої смужки):
 
-Тепер щоразу, коли ти пушиш у гілку `main`, GitHub автоматично збирає проєкт і
-оновлює живу сторінку. Посилання на неї зʼявиться там само, у **Settings →
-Pages** (перший деплой — за хвилину-дві після першого пушу з твоїм кодом).
+body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto;
+padding: 0 16px; color: #2b2019; color-scheme: light; }
 
-Адреса матиме вигляд `https://<твій-нік>.github.io/<назва-репозиторію>/` — шлях у
-ній завжди дорівнює назві твого репозиторію (збірка підставляє її автоматично).
+.form { display: flex; flex-direction: column; gap: 16px; padding: 20px; border:
+1px solid #e8ddd1; border-radius: 12px; }
 
-## 3. Запусти проєкт локально
+.form > label { display: flex; flex-direction: column; gap: 6px; }
 
-Склонуй свій новий репозиторій на компʼютер, відкрий у VS Code і в терміналі:
+select, button { font: inherit; padding: 10px 12px; border-radius: 8px; border:
+1px solid #e8ddd1; }
 
-```bash
-npm install     # один раз після клону — ставить залежності
-npm run dev     # запускає дев-сервер, адреса зʼявиться в терміналі
-```
+fieldset { display: flex; gap: 16px; border: 1px solid #e8ddd1; border-radius:
+8px; }
 
-Відкрий адресу з терміналу (зазвичай `http://localhost:5173`) у браузері.
-Сторінка сама оновлюється, коли ти зберігаєш файли.
+button[type="submit"] { background: #b0673b; color: #fff; border: none; cursor:
+pointer; }
 
-## 4. Пиши код
+.order-log { list-style: none; margin: 24px 0 0; padding: 0; display: flex;
+flex-direction: column; gap: 8px; }
 
-- Розмітку — у `src/index.html`.
-- JavaScript — у `src/main.js`. Додаткові модулі створюй поруч у `src/` і
-  імпортуй їх у `main.js`.
-- Стилі — у `src/css/styles.css`.
+.order-log li { padding: 10px 12px; border: 1px solid #e8ddd1; border-left: 3px
+solid #8a7a6d; border-radius: 8px; font-family: ui-monospace, monospace; }
 
-Якщо за завданням потрібно кілька сторінок — додай ще `.html`-файли в `src/`
-(наприклад `src/gallery.html`), збірка підхопить їх автоматично.
+.order-log li.row-pending { border-left-color: #8a7a6d; color: #8a7a6d; }
 
-Якщо завдання вимагає сторонніх бібліотек — встанови їх через `npm` за
-інструкцією в описі домашнього завдання.
+.order-log li.row-ok { border-left-color: #2e7d53; }
+
+.order-log li.row-err { border-left-color: #c0473b; }
+
+Крок 3. Початок main.js
+
+Перш ніж писати логіку, підготуй main.js:
+
+імпортуй PREP_TIME з menu.js; знайди форму (.form) і список журналу (.order-log)
+та збережи кожен у свою змінну — до форми повісиш обробник, у список додаватимеш
+рядки.
+
+Крок 4. Фабрика промісу makeOrder
+
+Напиши функцію makeOrder(delay, shouldResolve), що повертає новий проміс.
+Усередині постав таймер на delay мілісекунд. Коли він спрацює, заверши проміс:
+
+shouldResolve === true (прийнято) — виконай через resolve; shouldResolve ===
+false (відхилено) — відхили через reject.
+
+І в resolve, і в reject передай число delay. Воно прийде в then чи catch, і ти
+покажеш у журналі, за скільки мілісекунд завершилося замовлення.
+
+Крок 5. Функція, що додає рядок у журнал
+
+Щоб панель реагувала одразу, показуй замовлення в журналі ще до того, як мине
+час готування. Напиши для цього функцію addOrderRow у main.js. Вона приймає
+назву напою і:
+
+створює елемент <li>; дає йому клас row-pending і текст «у роботі…», наприклад
+⏳ Капучино · у роботі…; додає його в список журналу (той, що ти зберіг у
+змінну); повертає цей елемент — бо його оновиш пізніше.
+
+Крок 6. Обробник сабміту
+
+Повісь на форму обробник submit. Спершу прибери стандартну поведінку форми (щоб
+сторінка не перезавантажувалася), далі:
+
+через FormData зчитай поля drink (напій) і state ("fulfilled" або "rejected");
+підготуй аргументи для makeOrder: delay візьми з PREP_TIME за назвою напою,
+shouldResolve — це state === "fulfilled"; виклич addOrderRow з назвою напою й
+збережи результат у змінну row; виклич makeOrder(delay, shouldResolve) і причепи
+ланцюжок then/catch/finally (наступний крок).
+
+Крок 7. Оновлення рядка — then, catch, finally
+
+У кожній ланці оновлюй той самий row — міняй клас і текст.
+
+then (замовлення готове): отримає delay з resolve. Заміни клас на row-ok, текст
+— на ✅ Капучино · готове · 2000 ms. catch (замовлення скасовано): отримає delay
+з reject. Заміни клас на row-err, текст — на ❌ Капучино · скасовано · 2000 ms.
+finally (завжди): текст не заміняй, а допиши в кінець час завершення через new
+Date().toLocaleTimeString("uk-UA"). Підсумок: ✅ Капучино · готове · 2000 ms ·
+19:14:07.
+
+finally — бо час завершення однаковий за будь-якого результату, тож ставимо його
+один раз, а не дублюємо в then і catch.
+
+Кілька замовлень обробляються одночасно самі собою: кожен сабміт створює свій
+проміс і свій рядок, тож швидший напій стане готовим раніше, навіть якщо його
+оформили пізніше.
+
+Вимоги
+
+Сабміт форми не перезавантажує сторінку. Значення з форми зчитуються через
+FormData. makeOrder повертає проміс, який через час готування виконується
+(resolve) або відхиляється (reject) значенням delay. Кожне замовлення одразу
+з'являється як «у роботі…», а потім той самий рядок оновлюється на «готове» або
+«скасовано». Рядок журналу містить напій, статус, час готування в ms і час
+завершення (наприклад, ✅ Капучино · готове · 2000 ms · 19:14:07). Час
+завершення додається у finally.
